@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ===== Tailwind v4 Theme Configuration ===== */
+@theme {
+  /* Colors */
+  --color-brand-bg: #E6F2D8;
+  --color-brand-bg-deep: #D4E8C2;
+  --color-brand-orange: #F6B26B;
+  --color-brand-orange-dark: #E89D4C;
+  --color-brand-red: #E53E3E;
+  --color-brand-green: #48A047;
+  --color-brand-green-dark: #3A8A3A;
+
+  --color-surface-white: #FFFFFF;
+  --color-surface-card: #FFFFFF;
+  --color-surface-muted: #F7FAF3;
+
+  --color-text-primary: #1A202C;
+  --color-text-secondary: #4A5568;
+  --color-text-muted: #718096;
+  --color-text-light: #A0AEC0;
+
+  /* Font family */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* Font sizes */
+  --font-size-hero: clamp(2rem, 5vw, 3.5rem);
+  --font-size-section: clamp(1.5rem, 3vw, 2.25rem);
+  --font-size-card-title: 1.125rem;
+  --font-size-price: 1.5rem;
+  --font-size-spec: 0.875rem;
+
+  /* Border radius */
+  --radius-card: 16px;
+  --radius-badge: 999px;
+  --radius-btn: 12px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.1);
+  --shadow-btn: 0 4px 14px rgba(246, 178, 107, 0.4);
+  --shadow-float: 0 8px 30px rgba(246, 178, 107, 0.35);
+  --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.15);
+
+  /* Spacing */
+  --spacing-section: 5rem;
+  --spacing-section-lg: 6rem;
+
+  /* Max width */
+  --container-container: 1280px;
+
+  /* Animations */
+  --animate-fade-in: fadeIn 0.3s ease-out;
+  --animate-slide-up: slideUp 0.3s ease-out;
+  --animate-pulse-soft: pulseSoft 2s infinite;
+  --animate-float: float 3s ease-in-out infinite;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseSoft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+/* ===== Base Styles ===== */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #E6F2D8;
+    color: #1A202C;
+    line-height: 1.6;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+/* ===== Admin (kept for admin panel) ===== */
+.admin-layout {
+  padding: 32px 6vw 80px;
+  max-width: 1280px;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.admin-tab {
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  background: #f7faf3;
+  border: 1px solid #e2e8f0;
+  color: #718096;
+  transition: all 0.2s;
+}
+
+.admin-tab.active {
+  background: #E6F2D8;
+  color: #48A047;
+  border-color: #48A047;
+}
+
+.admin-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.admin-card h2 {
+  font-size: 20px;
+  margin-bottom: 16px;
+  color: #1A202C;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  background: #f7faf3;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #1A202C;
+  font-size: 14px;
+  width: 100%;
+}
+
+.form-grid textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-table th {
+  color: #718096;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-table td {
+  vertical-align: middle;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.badge-stock {
+  background: rgba(74, 222, 128, 0.15);
+  color: #48A047;
+}
+
+.badge-out {
+  background: rgba(250, 204, 21, 0.15);
+  color: #D69E2E;
+}
+
+.badge-new {
+  background: rgba(246, 178, 107, 0.15);
+  color: #E89D4C;
+}
+
+.badge-contacted {
+  background: rgba(74, 222, 128, 0.15);
+  color: #48A047;
+}
+
+.badge-closed {
+  background: rgba(248, 113, 113, 0.15);
+  color: #E53E3E;
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #E6F2D8;
+}
+
+.login-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 36px;
+  max-width: 420px;
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.login-card h1 {
+  margin-bottom: 4px;
+  color: #1A202C;
+}
+
+.login-card .muted {
+  color: #718096;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.login-card form {
+  display: grid;
+  gap: 14px;
+}
+
+.login-card input {
+  background: #f7faf3;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #1A202C;
+  font-size: 14px;
+  width: 100%;
+}
+
+.error-msg {
+  color: #E53E3E;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #F6B26B;
+  color: #1A202C;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid #48A047;
+  color: #48A047;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.btn-danger {
+  background: #E53E3E;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .admin-table {
+    font-size: 12px;
+  }
+  .admin-table th,
+  .admin-table td {
+    padding: 8px 6px;
+  }
+}
